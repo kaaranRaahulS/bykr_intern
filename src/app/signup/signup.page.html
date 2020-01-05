@@ -1,0 +1,55 @@
+<ion-content style="--background: #fbc221;">
+  <ion-toolbar color="tertiary" style=" width: 70%; border-radius:0px 0px 50px 50px; margin-left: 15%;color:#fbc221;">
+    <ion-title>
+      <h3 class="ion-text-center"><strong>REGISTER</strong></h3>
+    </ion-title>
+  </ion-toolbar>
+
+  <div id="mySidenav" class="sidenav">
+    <ion-router-link class="ion-text-center" routerLink="/" id="about"><strong>LOGIN</strong></ion-router-link>
+    <ion-router-link class="ion-text-center" routerLink="/signup" id="blog"><strong>SIGN UP</strong></ion-router-link>
+  </div>
+
+  <ion-fab style="margin-top: 40%;margin-left:20%;" slot="fixed">
+    <ion-fab-button color="tertiary">
+      <ion-icon name="logo-facebook"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+  <ion-fab horizontal="end" style="margin-top: 40%;margin-right:20%;" slot="fixed">
+    <ion-fab-button color="tertiary">
+      <ion-icon name="mail"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <div class="ion-text-center" style="margin-top: 40%;">
+    <p>or</p>
+  </div>
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-input class="inp" type='text' [(ngModel)]="username" placeholder="&nbsp; Username">&nbsp;&nbsp;
+          <ion-icon name="person"></ion-icon>
+        </ion-input>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <ion-input class="inp" type='number' [(ngModel)]="mobile" placeholder="&nbsp; Mobile No.">&nbsp;&nbsp;
+          <ion-icon name="call"></ion-icon>
+        </ion-input>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-button style="margin-left:35%; width: 30%; --border-radius:50px;" color="light" (click)="SignUp()">Sign Up
+  </ion-button>
+</ion-content>
+<div>
+  <img style="width:50%;height:30%;position:fixed;margin-left:25%;bottom: 20px;" src="../../assets/images/LOGO.png"
+    alt="BYKR">
+</div>
+<div style="background-color: #fbc221;">
+  <h5 class="ion-text-center">
+    <p><strong>We are glad,You are Back..!</strong><br>
+    <strong>www.bykr.in</strong></p>
+  </h5>
+</div>

@@ -1,0 +1,21 @@
+.map {
+    height: 100% !important;
+}
+
+.searchBar {
+    border-radius: 50px;
+    background-color: #0c1824;
+    color: #fbc221;
+    position: absolute;
+    width: 90%;
+    margin-left: 5%;
+    bottom: 25px;
+}
+
+.ionitem {
+    color: #fbc221;
+    --border-radius: 40px;
+    width: 90%;
+    margin-left: 5%;
+    --background-color:transparent !important;
+}

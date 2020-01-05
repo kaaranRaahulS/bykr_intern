@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "112753867280",
+    "firebase_url": "https://bykr-82de5.firebaseio.com",
+    "project_id": "bykr-82de5",
+    "storage_bucket": "bykr-82de5.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:112753867280:android:0a0acbe9d56eaca92da895",
+        "android_client_info": {
+          "package_name": "com.bykr.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "112753867280-2v9p05dklk57gf8g7i9evia7gad663f1.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.bykr.app",
+            "certificate_hash": "b62842130d014b2458759d65a57c2998cec98957"
+          }
+        },
+        {
+          "client_id": "112753867280-knll46i6g9g9r1vki6m7cq83qqog6fum.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLXHUnnnyH8gm40aVLoY4CTSf0A4mtDDc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "112753867280-knll46i6g9g9r1vki6m7cq83qqog6fum.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

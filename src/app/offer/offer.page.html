@@ -1,0 +1,21 @@
+<!-- <ion-header>
+  <ion-toolbar color="primary"> -->
+
+<!-- </ion-toolbar>
+</ion-header> -->
+
+<ion-content>
+  <ion-input padding class="searchBar" [(ngModel)]="autocomplete.input" (ionInput)="updateSearchResults()"
+    placeholder="Pick up place">&nbsp;&nbsp;<ion-icon name="search"></ion-icon>
+  </ion-input>
+  <div #mapElement class="map"></div>
+</ion-content>
+
+<ion-footer>
+  <ion-list [hidden]="autocompleteItems.length == 0" *ngIf="autocomplete.input"
+    style="bottom: auto;position: relative;">
+    <ion-item class="ionitem" *ngFor="let item of autocompleteItems" tappable (click)="selectSearchResult(item)">
+      {{ item.description }}
+    </ion-item>
+  </ion-list>
+</ion-footer>

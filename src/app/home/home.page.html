@@ -1,0 +1,57 @@
+<!-- LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE -->
+
+<ion-content style="--background: #fbc221;">
+
+  <ion-toolbar color="tertiary" style=" width: 70%; border-radius:0px 0px 50px 50px; margin-left: 15%;color:#fbc221;">
+    <ion-title>
+      <h3 class="ion-text-center"><strong>REGISTER</strong></h3>
+    </ion-title>
+  </ion-toolbar>
+
+
+
+  <div id="mySidenav" class="sidenav">
+    <ion-router-link class="ion-text-center" routerLink="/" id="about"><strong>LOGIN</strong></ion-router-link>
+    <ion-router-link class="ion-text-center" routerLink="/signup" id="blog"><strong>SIGN UP</strong></ion-router-link>
+  </div>
+  <br><br><br><br>
+  <br><br>
+
+
+
+  <form [formGroup]="signUpForm">
+    <ion-grid>
+      <ion-row>
+        <ion-col>
+          <ion-input class="inp" type='number' [(ngModel)]="mobile" placeholder="&nbsp;Mobile No."
+            formControlName="mobile">&nbsp;&nbsp;
+            <ion-icon name="call"></ion-icon>
+          </ion-input>
+        </ion-col>
+      </ion-row>
+
+      <ion-row>
+        <ion-col>
+          <ion-input class="inp" type='password' [(ngModel)]="password" placeholder="&nbsp;Password"
+            formControlName="password">&nbsp;&nbsp;
+            <ion-icon name="finger-print"></ion-icon>
+          </ion-input>
+        </ion-col>
+      </ion-row>
+    </ion-grid><br>
+    <div class="ion-text-center">
+      <a href="url" style="color: #0c1824;"><strong>Forgot your password ???</strong></a>&nbsp;&nbsp;
+      <ion-button class="button" color="medium" (click)="Login()">Login</ion-button>
+    </div>
+  </form>
+</ion-content>
+<div style="background-color: #fbc221;">
+  <img style="width:50%;height:30%;position:fixed;margin-left:25%;bottom: 20px;" src="../../assets/images/LOGO.png"
+    alt="BYKR">
+  <h5 style="background-color: #fbc221;">
+    <h5 class="ion-text-center">
+      <p><strong>We are glad,You are Back..!</strong><br>
+        <strong>www.bykr.in</strong></p>
+    </h5>
+  </h5>
+</div>

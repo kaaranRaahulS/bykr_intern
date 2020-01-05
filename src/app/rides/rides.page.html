@@ -1,0 +1,24 @@
+<!-- <ion-header>
+  <ion-toolbar color="primary">
+    <ion-title text-center>
+       Rides
+    </ion-title>
+  </ion-toolbar>
+</ion-header> -->
+
+<ion-content class="road">
+  <!-- <div text-center style="margin-top:110%;">
+    <ion-button color="primary" style="width: 70%;" shape="round" routerLink="/dashboard/offer">Offer a ride</ion-button>
+    <ion-button color="primary" style="width: 70%;" shape="round" routerLink="/dashboard/search">Search for rides</ion-button>
+  </div> -->
+  <ion-fab horizontal="end" vertical="center" style="margin-top:-15%;">
+    <ion-fab-button routerLink="/dashboard/search">
+      <ion-icon name="arrow-dropright"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/dashboard/offer">
+      <ion-icon name="arrow-dropright"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

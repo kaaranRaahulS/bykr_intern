@@ -1,0 +1,91 @@
+<ion-content style="--background: #fbc221;">
+  <ion-fab horizontal="start" vertical="start" slot="fixed" style="margin-top:5%;">
+    <ion-fab-button color="tertiary" routerLink="/dashboard">
+      <ion-icon name="arrow-dropleft"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+  <div id="mySidenav" class="sidenav">
+    <ion-router-link class="ion-text-center" id="blog"><strong>Profile</strong>
+    </ion-router-link>
+  </div>
+  <ion-grid padding>
+    <ion-row class="ion-align-items-start">
+      <ion-col offset="0" size="5">
+        <div>
+          <img src="../../assets/images/profileicon.png" style="margin-top:20%;" alt="img">
+        </div>
+      </ion-col>
+      <ion-col size="6" style="margin-top: 15%;">
+        <h2><strong>{{ username }}</strong></h2>
+        <p><strong>21 Y</strong></p>
+      </ion-col>
+    </ion-row>
+    <ion-row class="ion-align-items-start">
+      <ion-col offset="0" size="5">
+        <div>
+          <img src="../../assets/images/phoneicon.png" style="margin-top:-10%;" alt="img">
+        </div>
+      </ion-col>
+      <ion-col size="6" style="margin-top: 10%;">
+        <h2><strong>{{ mobile }}</strong></h2>
+      </ion-col>
+    </ion-row>
+
+    <ion-row class="ion-align-items-start">
+      <ion-col offset="0" size="3">
+        <div>
+          <img src="../../assets/images/iconaadhar.png" alt="img">
+        </div>
+      </ion-col>
+
+      <ion-col size="3" style="margin-top: 7%;">
+        <ion-button (click)="TakeAC()" color="tertiary" style="width:15%;height:15%;">
+          <ion-icon slot="icon-only" name="cloud-upload"></ion-icon>
+        </ion-button>
+      </ion-col>
+
+      <ion-col size="2" size-lg>
+        <div style="color:white;position: absolute;margin-top: 15%;">
+          <span style="font-size: 3rem;"><strong>19</strong></span>
+        </div>
+      </ion-col>
+
+      <ion-col size="4" style="margin-top: 4%;">
+        <p><strong>No. of Rides</strong></p>
+      </ion-col>
+    </ion-row>
+
+
+
+    <ion-row class="ion-align-items-start">
+      <ion-col offset="0" size="3">
+        <div>
+          <img src="../../assets/images/dl.png" alt="img">
+        </div>
+      </ion-col>
+
+      <ion-col size="3" style="margin-top: 7%;">
+        <ion-button color="tertiary" (click)="TakeAC()" style="width:15%;height:15%;">
+          <ion-icon slot="icon-only" name="cloud-upload"></ion-icon>
+        </ion-button>
+      </ion-col>
+
+      <ion-col size="3">
+        <div>
+          <img src="../../assets/images/bike.png" alt="img">
+        </div>
+      </ion-col>
+
+      <ion-col size="3" style="margin-top: 5%;">
+        <p><strong>Bykr {{ username }}</strong></p>
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+  <ion-footer style="position: fixed;" no-lines>
+    <div id="mySidenav" class="sidenav">
+      <ion-router-link class="ion-text-center" routerLink="/" id="blog"><strong>Logout</strong>
+      </ion-router-link>
+    </div>
+  </ion-footer>
+</ion-content>

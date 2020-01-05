@@ -1,0 +1,51 @@
+<ion-content style="--background: #fbc221;">
+  <ion-fab horizontal="start" vertical="start" slot="fixed" style="margin-top:5%;">
+    <ion-fab-button color="tertiary" routerLink="/dashboard">
+      <ion-icon name="arrow-dropleft"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+  <div id="mySidenav" class="sidenav">
+    <ion-router-link class="ion-text-center" id="blog"><strong>Where?</strong></ion-router-link>
+  </div>
+  <br>
+  <h1 padding style="margin-top: 20%;margin-left: 10%;position: absolute;"><strong>Pick Up</strong></h1>
+  <h1 padding style="margin-top: 50%;margin-left: 10%;position: absolute;"><strong>Drop</strong></h1>
+  <ion-grid>
+    <ion-row padding>
+      <ion-col>
+        <ion-input class="inp" type='text' [(ngModel)]="autocomplete.input" (ionInput)="updateSearchResults()"
+          value="{{ PickUpLocation }}">
+        </ion-input>
+      </ion-col>
+    </ion-row>
+
+    <ion-row padding>
+      <ion-col>
+        <ion-input class="inp" type='text' style="margin-top: 50%;" [(ngModel)]="autocompletedrop.input"
+          (ionInput)="updateSearchResultsDrop()" value="{{ DropOffLocation }}">
+        </ion-input>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+  <ion-item-divider style="margin-top: 65%;"></ion-item-divider>
+
+</ion-content>
+
+
+<ion-footer>
+  <ion-list [hidden]="autocompleteItems.length == 0" *ngIf="autocomplete.input"
+    style="bottom: auto;position: relative;">
+    <ion-item class="ionitem" *ngFor="let item of autocompleteItems" tappable (click)="selectSearchResult(item)">
+      {{ item.description }}
+    </ion-item>
+  </ion-list>
+
+  <ion-list [hidden]="autocompleteItemsDrop.length == 0" *ngIf="autocompletedrop.input"
+    style="bottom: auto;position: relative;">
+    <ion-item class="ionitem" *ngFor="let item of autocompleteItemsDrop" tappable
+      (click)="selectSearchResultDrop(item)">
+      {{ item.description }}
+    </ion-item>
+  </ion-list>
+</ion-footer>

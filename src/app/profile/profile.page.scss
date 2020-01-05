@@ -1,0 +1,75 @@
+// .mat-tab-group {
+//     margin-bottom: 48px;
+//   }
+//   .AC 
+//   {
+//     width: 60px;
+//     height: auto;
+//   }
+//   .DL 
+//   {
+//     width: 60px;
+//     height: auto;
+//   }
+// .inp {
+    // background-color: rgb(238, 238, 238);
+    // border-color: rgb(206, 206, 206);
+    // border-width: 1px !important;
+    // border-style: solid;
+    // color: rgb(0, 0, 0);
+    // padding: 0;
+    // border-radius: 50px;
+    // background: #FFF !important;
+    // border-radius: 30px !important;
+    // height: 40px !important;
+    // max-width: 400px;
+    // font-size: 1.25em !important;
+    // border: 1px solid transparent;
+// }
+
+.inp {
+  background-color: #0c1824;
+  border-color: rgb(255, 166, 0);
+  border-width: 1px !important;
+  border-style: solid;
+  color: #fbc221;
+  padding: 0;
+  border-radius: 50px;
+  height: 70px;
+  font-size: 20px;
+  margin-top: 30%;
+  position: absolute;
+ 
+}
+
+
+.button {
+  width: 50%;
+}
+
+.input {
+  border: none;
+  border-bottom: 1px solid rgb(0, 0, 0);
+
+}
+
+.example-full-width {
+  width: 100%;
+}
+
+#mySidenav ion-router-link {
+  position: absolute;
+  padding: 15px;
+  text-decoration: none;
+  font-size: 20px;
+  color: #fbc221;
+
+}
+
+#blog {
+  margin-left: 55%;
+  top: 3%;
+  width: 50%;
+  background-color: #0c1824;
+  border-radius: 50px 0px 0px 50px;
+}

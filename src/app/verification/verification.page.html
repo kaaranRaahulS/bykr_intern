@@ -1,0 +1,17 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      Verification
+    </ion-title>
+  </ion-toolbar>
+</ion-header><br>
+
+<ion-content padding>
+  <ion-input type='number' [(ngModel)]="otpCode" placeholder="Enter the otp"></ion-input>
+  <div text-center>
+    <ion-button class="button" (click)="VerifyOTP()">Verify</ion-button>
+  </div>
+</ion-content>

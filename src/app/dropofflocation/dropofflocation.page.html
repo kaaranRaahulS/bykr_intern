@@ -1,0 +1,52 @@
+<ion-content style="--background: #fbc221;">
+  <ion-fab horizontal="start" vertical="start" slot="fixed" style="margin-top:5%;">
+    <ion-fab-button color="tertiary" routerLink="/dashboard">
+      <ion-icon name="arrow-dropleft"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+  <div id="mySidenav" class="sidenav">
+    <ion-router-link class="ion-text-center" id="blog"><strong>Offer</strong></ion-router-link>
+  </div>
+  <br>
+  <h1 padding style="margin-top: 20%;margin-left: 10%;position: absolute;"><strong>Drop</strong></h1>
+  <ion-grid>
+    <ion-row padding>
+      <ion-col>
+        <ion-input class="inp" style="margin-top: 30%;width:100%;" type='text' [(ngModel)]="autocomplete.input"
+          (ionInput)="updateSearchResults()" value="{{ PickUpLocation }}">
+        </ion-input>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col>
+        <input class="inp" text-center [(ngModel)]="selectedDate" placeholder="Choose a date" [matDatepicker]="picker"
+          style="color: #fbc221;width:80%;">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col>
+        <input style="width:100%" text-center [(ngModel)]="selectedTime" class="inp" placeholder="Choose a time"
+          aria-label="12hr format" [ngxTimepicker]="default" readonly>
+        <ngx-material-timepicker #default></ngx-material-timepicker>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+  <div class="ion-text-center">
+    <ion-button color="light" style="--border-radius: 50px;" (click)="PostTheOffer()">Post</ion-button>
+  </div>
+</ion-content>
+
+
+
+<ion-footer>
+  <ion-list [hidden]="autocompleteItems.length == 0" *ngIf="autocomplete.input"
+    style="bottom: auto;position: relative;">
+    <ion-item class="ionitem" *ngFor="let item of autocompleteItems" tappable (click)="selectSearchResult(item)">
+      {{ item.description }}
+    </ion-item>
+  </ion-list>
+</ion-footer>

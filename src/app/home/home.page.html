@@ -1,6 +1,6 @@
 <!-- LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE LOGIN PAGE -->
 
-<ion-content style="--background: #fbc221;">
+<ion-content style="--background: #fbc221;--overflow: hidden;">
 
   <ion-toolbar color="tertiary" style=" width: 70%; border-radius:0px 0px 50px 50px; margin-left: 15%;color:#fbc221;">
     <ion-title>
@@ -44,14 +44,20 @@
       <ion-button class="button" color="medium" (click)="Login()">Login</ion-button>
     </div>
   </form>
+  <!-- <ion-footer no-border style="margin-bottom: 3px;">
+    <div class="ion-text-center">
+      <img style="width:42%;height:42%;" src="../../assets/images/LOGO.png" alt="BYKR">
+      <div style="background-color: #fbc221;position:relative;">
+        <h5>
+          <p><strong>We are glad,You are Back..!</strong><br>
+            <strong>www.bykr.in</strong></p>
+        </h5>
+      </div>
+    </div>
+  </ion-footer> -->
 </ion-content>
-<div style="background-color: #fbc221;">
-  <img style="width:50%;height:30%;position:fixed;margin-left:25%;bottom: 20px;" src="../../assets/images/LOGO.png"
-    alt="BYKR">
-  <h5 style="background-color: #fbc221;">
-    <h5 class="ion-text-center">
-      <p><strong>We are glad,You are Back..!</strong><br>
-        <strong>www.bykr.in</strong></p>
-    </h5>
-  </h5>
-</div>
+<ion-footer no-border>
+  <div class="ion-text-center" style="background: #fbc221;">
+    <img style="width:50%;height:50%;" src="../../assets/images/LOGO1.png" alt="BYKR">
+  </div>
+</ion-footer>

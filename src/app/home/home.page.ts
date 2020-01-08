@@ -41,16 +41,16 @@ export class HomePage implements OnInit {
 
   // Checking if the user exists already
   ngOnInit() {
-    this.storage.get('username').then((val) => {
-      this.checkValue=1;
-    });
-    if(this.val != null)
-    {
-      this.router.navigate(['slider']);
-    }else
-    {
-      this.router.navigate(['dashboard']);
-    }
+    // this.storage.get('username').then((val) => {
+    //   this.checkValue=1;
+    // });
+    // if(this.val != null)
+    // {
+    //   this.router.navigate(['slider']);
+    // }else
+    // {
+    // this.router.navigate(['dashboard']);
+    // }
 
   }
 
@@ -66,18 +66,18 @@ export class HomePage implements OnInit {
     // Storing it in the local storage of the mobile
     // this.storage.set('BykrUser',{mobile:this.mobile}).then(() => 
     // {
-      // alert("Saved");
+    // alert("Saved");
     // });
     // Storing it in the DB , now passing it to the service (SignupserviceService)
     // this.signupservice.NewUserDetails(this.mobile,this.password);
     // Navigating it to the dashboard
     this.router.navigate(['dashboard']);
-    }
+  }
 
 
 
 
- 
+
   //----------------------------------------------------------------------
 }
 

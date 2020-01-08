@@ -11,7 +11,7 @@ const routes: Routes = [
   { path: 'offer', loadChildren: './offer/offer.module#OfferPageModule' },
   { path: 'inbox', loadChildren: './inbox/inbox.module#InboxPageModule' },
   { path: 'profile', loadChildren: './profile/profile.module#ProfilePageModule' },
-  { path: 'dropofflocation/:pickuplocation', loadChildren: './dropofflocation/dropofflocation.module#DropofflocationPageModule' },
+  { path: 'dropofflocation/:offerpicklat/:offerpicklng/:pickloc', loadChildren: './dropofflocation/dropofflocation.module#DropofflocationPageModule' },
   { path: 'dateandtime/:picklocation/:droplocation', loadChildren: './dateandtime/dateandtime.module#DateandtimePageModule' },
   { path: 'view', loadChildren: './view/view.module#ViewPageModule' },
   { path: 'slider', loadChildren: './slider/slider.module#SliderPageModule' },

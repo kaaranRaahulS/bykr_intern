@@ -14,6 +14,7 @@ import { SignupserviceService } from './services/signupservice.service';
 
 import { Camera , CameraOptions} from '@ionic-native/camera/ngx';
 import { HttpClientModule } from '@angular/common/http';
+import { NgOtpInputModule } from  'ng-otp-input';
 
 import { NgxMaterialTimepickerModule } from 'ngx-material-timepicker';
 
@@ -28,6 +29,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
   declarations: [AppComponent],
   entryComponents: [],
   imports: [BrowserModule,
+    NgOtpInputModule,
     IonicModule.forRoot(),
     IonicStorageModule.forRoot(),
     AppRoutingModule,

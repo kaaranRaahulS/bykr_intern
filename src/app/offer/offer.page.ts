@@ -19,6 +19,9 @@ export class OfferPage implements OnInit {
   lng: number;
   markersArray = [];
 
+  offerpicklat: number;
+  offerpicklng: number;
+
   PickUpLocation: string;
 
 
@@ -52,20 +55,21 @@ export class OfferPage implements OnInit {
     this.autocompleteItems = [];
     console.log(item.description);
 
-    if (item.description != null) {
-      this.PickUpLocation = item.description;
-      this.router.navigate(['dropofflocation', this.PickUpLocation]);
-
-    } else {
-      alert('Enter the pick up location');
-    }
-
     this.geocoder.geocode({ 'placeId': item.place_id }, (results, status) => {
       if (status === 'OK' && results[0]) {
         var position = {
           lat: results[0].geometry.location.lat,
-          lng: results[0].geometry.location.lng
+          lng: results[0].geometry.location.lng,
         };
+        // Searched location coordinates
+        this.offerpicklat = results[0].geometry.location.lat();
+        this.offerpicklng = results[0].geometry.location.lng();
+
+        // alert(this.offerpicklng + " lol " + this.offerpicklng);
+        if (item.description) {
+        
+          this.router.navigate(['dropofflocation', this.offerpicklat, this.offerpicklng, item.description]);
+        }
         var marker = new google.maps.Marker({
           position: results[0].geometry.location,
           map: this.map,
@@ -73,11 +77,24 @@ export class OfferPage implements OnInit {
         if (marker && marker.setMap) {
           marker.setMap(null);
         }
-
         this.markers.push(marker);
         this.map.setCenter(results[0].geometry.location);
       }
     })
+
+    // if (item.description != null) {
+    // this.PickUpLocation = item.description;
+    // var droppage =
+    // {
+    //   offerpicklat: this.offerpicklat,
+    //   offerpicklng: this.offerpicklng,
+    //   PickUpLocation: this.PickUpLocation
+    // }
+    // var dropPageDetails = JSON.stringify(droppage);
+    // this.router.navigate(['dropofflocation',this.offerpicklat,this.offerpicklng,this.PickUpLocation]);
+    // } else {
+    // alert('Enter the pick up location');
+    // }
   }
 
 

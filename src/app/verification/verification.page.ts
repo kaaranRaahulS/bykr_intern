@@ -22,7 +22,7 @@ export class VerificationPage {
     this.Mobile_No = this.activatedRoute.snapshot.paramMap.get('mobileno');
   }
   VerifyOTP() {
-
+    
     this.otpservice.VerifyOtp(this.otpCode, this.Mobile_No).subscribe((data) => {
       this.VerifyOtpData = String(data['type']);
       console.log(this.VerifyOtpData);

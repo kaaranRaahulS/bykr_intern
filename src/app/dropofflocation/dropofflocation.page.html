@@ -13,14 +13,14 @@
     <ion-row padding>
       <ion-col>
         <ion-input class="inp" style="margin-top: 30%;width:100%;" type='text' [(ngModel)]="autocomplete.input"
-          (ionInput)="updateSearchResults()" value="{{ PickUpLocation }}">
+          (ionInput)="updateSearchResults()" value="{{ DropOffLocation }}">
         </ion-input>
       </ion-col>
     </ion-row>
 
     <ion-row>
       <ion-col>
-        <input class="inp" text-center [(ngModel)]="selectedDate" placeholder="Choose a date" [matDatepicker]="picker"
+        <input class="inp" text-center [(ngModel)]="OfferDate" placeholder="Choose a date" [matDatepicker]="picker"
           style="color: #fbc221;width:80%;">
         <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
         <mat-datepicker #picker></mat-datepicker>
@@ -29,7 +29,7 @@
 
     <ion-row>
       <ion-col>
-        <input style="width:100%" text-center [(ngModel)]="selectedTime" class="inp" placeholder="Choose a time"
+        <input style="width:100%" text-center [(ngModel)]="OfferTime" class="inp" placeholder="Choose a time"
           aria-label="12hr format" [ngxTimepicker]="default" readonly>
         <ngx-material-timepicker #default></ngx-material-timepicker>
       </ion-col>

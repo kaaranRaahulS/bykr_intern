@@ -1,17 +1,26 @@
-<ion-header>
-  <ion-toolbar color="primary">
-    <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
-    </ion-buttons>
-    <ion-title>
-      Verification
-    </ion-title>
-  </ion-toolbar>
-</ion-header><br>
-
+<!-- <ion-header>
 <ion-content padding>
   <ion-input type='number' [(ngModel)]="otpCode" placeholder="Enter the otp"></ion-input>
   <div text-center>
     <ion-button class="button" (click)="VerifyOTP()">Verify</ion-button>
   </div>
+</ion-content> -->
+
+<ion-content style="--background: #fbc221;">
+  <ion-toolbar color="tertiary" style=" width: 70%; border-radius:0px 0px 50px 50px; margin-left: 15%;color:#fbc221;">
+    <ion-title>
+      <h3 class="ion-text-center"><strong>VERIFICATION</strong></h3>
+    </ion-title>
+  </ion-toolbar>
+  <div class="ion-text-center" style="margin-top: 5%;">
+    <ng-otp-input (onInputChange)="onOtpChange($event)" [config]="{length:6}"></ng-otp-input>
+  </div>
+  <div class="ion-text-center" style="margin-top: 5%;">
+    <ion-button class="button" color="tertiary" (click)="VerifyOTP()">Verify</ion-button>
+  </div>
 </ion-content>
+<ion-footer no-border>
+  <div class="ion-text-center" style="background: #fbc221;">
+    <img style="width:50%;height:50%;" src="../../assets/images/LOGO1.png" alt="BYKR">
+  </div>
+</ion-footer>

@@ -25,7 +25,7 @@ export class SignupPage implements OnInit {
     if (this.username != null && this.mobile != null) {
       this.storage.set('username', this.username);
       this.storage.set('mobile', this.mobile);
-      this.router.navigate(['dashboard']);
+      this.router.navigate(['verification',this.mobile]);
     }
 
   }

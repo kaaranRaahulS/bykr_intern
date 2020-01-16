@@ -12,11 +12,12 @@ const routes: Routes = [
   { path: 'inbox', loadChildren: './inbox/inbox.module#InboxPageModule' },
   { path: 'profile', loadChildren: './profile/profile.module#ProfilePageModule' },
   { path: 'dropofflocation/:offerpicklat/:offerpicklng/:pickloc', loadChildren: './dropofflocation/dropofflocation.module#DropofflocationPageModule' },
-  { path: 'dateandtime/:picklocation/:droplocation', loadChildren: './dateandtime/dateandtime.module#DateandtimePageModule' },
+  { path: 'dateandtime', loadChildren: './dateandtime/dateandtime.module#DateandtimePageModule' },
   { path: 'view', loadChildren: './view/view.module#ViewPageModule' },
   { path: 'slider', loadChildren: './slider/slider.module#SliderPageModule' },
   { path: 'signup', loadChildren: './signup/signup.module#SignupPageModule' }
 ];
+
 
 @NgModule({
   imports: [

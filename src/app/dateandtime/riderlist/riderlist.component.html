@@ -1,0 +1,37 @@
+<div class="container ">
+  <h1 class="heading">{{ridersList.length}} Rides !!</h1>
+  <div class="border-solid" *ngFor="let rider of ridersList">
+    <div class="row ">
+      <div class="col-md-3">
+        <p>{{rider.time.from}}</p>
+        <p>{{rider.time.to}}</p>
+      </div>
+      <div class="col-md-3">
+        <p> {{rider.place.from}}</p>
+        <p>{{rider.place.to}}</p>
+
+      </div>
+      <div class="col-md-6">
+        Rs:{{rider.rideAmount}}
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-3">
+         <span><i class="fa fa-user-circle fa-5x" aria-hidden="true"></i></span>
+      </div>
+      <div class="col-md-6 pull-left">
+        <p>{{rider.riderDetail.name}} </p>
+        <p><i class="fa fa-star" aria-hidden="true"></i>{{rider.riderDetail.ratings}}</p>
+       
+      </div>
+<div class="col-md-3">
+    <span>No. Of Seats:{{rider.no_of_seats}}</span>
+</div>
+    </div>
+  </div>
+</div>
+<style>
+  .border-solid {
+    border: 1px skyblue solid;
+  }
+</style>

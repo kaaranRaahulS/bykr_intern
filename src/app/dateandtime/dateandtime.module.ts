@@ -9,14 +9,10 @@ import {NgxMaterialTimepickerModule} from 'ngx-material-timepicker';
 import { IonicModule } from '@ionic/angular';
 
 import { DateandtimePage } from './dateandtime.page';
-
+import {dateTimeRoutingModule} from './dateandtime-router.module'
+import {RiderlistComponent} from './riderlist/riderlist.component';
 import { MaterialModule } from '../material.module';
-const routes: Routes = [
-  {
-    path: '',
-    component: DateandtimePage
-  }
-];
+import {PickupDatetimeComponent} from './pickup-datetime/pickup-datetime.component';
 
 @NgModule({
   imports: [
@@ -26,9 +22,11 @@ const routes: Routes = [
     MaterialModule,
     NgxMaterialTimepickerModule,
     ReactiveFormsModule ,
-    RouterModule.forChild(routes)
+    dateTimeRoutingModule
   ],
   schemas: [ CUSTOM_ELEMENTS_SCHEMA ],
-  declarations: [DateandtimePage]
+  declarations: [DateandtimePage,
+    RiderlistComponent,
+    PickupDatetimeComponent]
 })
 export class DateandtimePageModule {}

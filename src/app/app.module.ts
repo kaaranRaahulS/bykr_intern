@@ -22,6 +22,7 @@ import { Geolocation } from '@ionic-native/geolocation/ngx';
 
 
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { AngularFontAwesomeModule } from 'angular-font-awesome';
 
 
 
@@ -38,7 +39,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     BrowserAnimationsModule,
     ReactiveFormsModule.withConfig({warnOnNgModelWithFormControl: 'never'}),
     NgxMaterialTimepickerModule,
-    HttpClientModule],
+    HttpClientModule,
+    AngularFontAwesomeModule],
   providers: [
     Geolocation,
     StatusBar,

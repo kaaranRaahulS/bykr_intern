@@ -65,11 +65,12 @@ export class OfferPage implements OnInit {
         this.offerpicklat = results[0].geometry.location.lat();
         this.offerpicklng = results[0].geometry.location.lng();
 
-        // alert(this.offerpicklng + " lol " + this.offerpicklng);
+
         if (item.description) {
         
           this.router.navigate(['dropofflocation', this.offerpicklat, this.offerpicklng, item.description]);
         }
+
         var marker = new google.maps.Marker({
           position: results[0].geometry.location,
           map: this.map,
@@ -81,20 +82,6 @@ export class OfferPage implements OnInit {
         this.map.setCenter(results[0].geometry.location);
       }
     })
-
-    // if (item.description != null) {
-    // this.PickUpLocation = item.description;
-    // var droppage =
-    // {
-    //   offerpicklat: this.offerpicklat,
-    //   offerpicklng: this.offerpicklng,
-    //   PickUpLocation: this.PickUpLocation
-    // }
-    // var dropPageDetails = JSON.stringify(droppage);
-    // this.router.navigate(['dropofflocation',this.offerpicklat,this.offerpicklng,this.PickUpLocation]);
-    // } else {
-    // alert('Enter the pick up location');
-    // }
   }
 
 

@@ -8,10 +8,10 @@
     <ion-router-link class="ion-text-center" id="blog"><strong>Where?</strong></ion-router-link>
   </div>
   <br>
-  <h1 padding style="margin-top: 20%;margin-left: 10%;position: absolute;"><strong>Pick Up</strong></h1>
-  <h1 padding style="margin-top: 50%;margin-left: 10%;position: absolute;"><strong>Drop</strong></h1>
+  <h1 class="ion-padding" style="margin-top: 20%;margin-left: 10%;position: absolute;"><strong>Pick Up</strong></h1>
+  <h1 class="ion-padding" style="margin-top: 50%;margin-left: 10%;position: absolute;"><strong>Drop</strong></h1>
   <ion-grid>
-    <ion-row padding>
+    <ion-row class="ion-padding">
       <ion-col>
         <ion-input class="inp" type='text' [(ngModel)]="autocomplete.input" (ionInput)="updateSearchResults()"
           value="{{ PickUpLocation }}">
@@ -19,7 +19,7 @@
       </ion-col>
     </ion-row>
 
-    <ion-row padding>
+    <ion-row class="ion-padding">
       <ion-col>
         <ion-input class="inp" type='text' style="margin-top: 50%;" [(ngModel)]="autocompletedrop.input"
           (ionInput)="updateSearchResultsDrop()" value="{{ DropOffLocation }}">

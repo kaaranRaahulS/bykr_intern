@@ -1,9 +1,22 @@
-<ion-header>
-  <ion-toolbar>
-    <ion-title>view</ion-title>
-  </ion-toolbar>
-</ion-header>
-
-<ion-content>
-
+<ion-content style="--background: #fbc221;">
+  <ion-toolbar color="tertiary" style=" width: 70%; border-radius:0px 0px 50px 50px; margin-left: 15%;color:#fbc221;">
+    <ion-title>
+      <h3 class="ion-text-center"><strong>REQUEST</strong></h3>
+    </ion-title>
+  </ion-toolbar><br>
+  <div class="ion-padding">
+    <ion-list class="inp" *ngFor="let p of returnSearchData">
+      <ion-item color="tertiary">
+        <ion-avatar slot="start">
+          <img src="../../assets/images/profileicon.png">
+        </ion-avatar>
+        <ion-label>
+          <h1><strong>{{ p.user_name }}</strong></h1>
+          <h3>{{ p.time }}</h3>
+          <p>{{ p.date | date}}</p>
+        </ion-label>
+        <ion-button color="light" slot="end">Request</ion-button>
+      </ion-item>
+    </ion-list>
+  </div>
 </ion-content>

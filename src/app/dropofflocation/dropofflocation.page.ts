@@ -2,7 +2,7 @@ import { Component, OnInit, NgZone, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { OfferdataService } from '../services/offerdata.service';
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
+import { Storage } from '@ionic/storage';
 
 declare var google;
 
@@ -18,25 +18,28 @@ export class DropofflocationPage implements OnInit {
   @ViewChild('mapElement', { static: true }) mapElement;
   lat: number;
   lng: number;
-  OfferTime = '';
-  OfferDate = '';
   markersArray = [];
 
-  picklocation: any;
-
+  userId: string;
+  username: string;
+  pickuplocation: any;
+  droplocation: string;
+  OfferDate = '';
+  OfferTime = '';
+  offerpicklat: string;
+  offerpicklng: string;
   offerdroplat: number;
   offerdroplng: number;
 
-  DropOffLocation: string;
-  PickLocation: string;
 
-  constructor(private router: Router, private activatedRoute: ActivatedRoute, private geolocation: Geolocation, private zone: NgZone, offerservice: OfferdataService) {
+
+  constructor(private storage: Storage, private router: Router, private activatedRoute: ActivatedRoute, private geolocation: Geolocation, private zone: NgZone, private offerservice: OfferdataService) {
 
     // RECIEVED DATA FROM THE OFFER PAGE
-    console.log(this.activatedRoute);
-    var picklocation = this.activatedRoute.snapshot.paramMap.get('pickloc');
-    var offerpicklat = this.activatedRoute.snapshot.paramMap.get('offerpicklat');
-    var offerpicklng = this.activatedRoute.snapshot.paramMap.get('offerpicklng');
+    // console.log(this.activatedRoute);
+    this.picklocation = this.activatedRoute.snapshot.paramMap.get('pickloc');
+    this.offerpicklat = this.activatedRoute.snapshot.paramMap.get('offerpicklat');
+    this.offerpicklng = this.activatedRoute.snapshot.paramMap.get('offerpicklng');
 
     //Google maps
     this.GoogleAutocomplete = new google.maps.places.AutocompleteService();
@@ -48,7 +51,12 @@ export class DropofflocationPage implements OnInit {
   }
 
   ngOnInit() {
-    console.log(this.offerpageDetails);
+    this.storage.get('username').then((val) => {
+      this.username = val;
+    })
+    this.storage.get('userId').then((val) => {
+      this.userId = val;
+    })
   }
 
   updateSearchResults() {
@@ -68,9 +76,8 @@ export class DropofflocationPage implements OnInit {
   }
 
   selectSearchResult(item) {
-    // this.clearMarkers();
+    this.droplocation = item.description;
     this.autocompleteItems = [];
-    // console.log(item.description);
 
     this.geocoder.geocode({ 'placeId': item.place_id }, (results, status) => {
       if (status === 'OK' && results[0]) {
@@ -80,31 +87,14 @@ export class DropofflocationPage implements OnInit {
         };
         this.offerdroplat = results[0].geometry.location.lat();
         this.offerdroplng = results[0].geometry.location.lng();
-        //   let marker = new google.maps.Marker({
-        //     position: results[0].geometry.location,
-        //     map: this.map,
-        //   });
-        //   if (marker && marker.setMap) {
-        //     marker.setMap(null);
-        //   }
 
-        //   this.markers.push(marker);
-        //   this.map.setCenter(results[0].geometry.location);
-        }
-      })
-
-      if (item.description != null) {
-        this.DropOffLocation = item.description;
-        console.log(this.DropOffLocation);
       }
-      else {
-        alert('Enter the drop off location');
-      }
-    }
+    })
+  }
 
   PostTheOffer() {
-        alert("POSTED SUCCESSFULLY !");
-    // this.offerservice.OfferRideDetails()
+    this.offerservice.OfferRideDetails(this.userId, this.username, this.picklocation, this.droplocation, this.OfferDate, this.OfferTime, this.offerpicklat, this.offerpicklng, this.offerdroplat, this.offerdroplng);
+    alert("POSTED SUCCESSFULLY !");
     this.router.navigate(['dashboard']);
-      }
+  }
 }

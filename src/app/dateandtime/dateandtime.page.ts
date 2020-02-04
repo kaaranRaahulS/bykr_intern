@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 
 import { Moment } from 'moment';
+
 declare var require: any;
 var moment = require('moment');
 
@@ -32,7 +33,7 @@ export class DateandtimePage implements OnInit {
   }
   PostDetails() {
     alert("No rides !");
-    this.router.navigate(['dashboard']);
+    this.router.navigate(['view']);
     //   var check = moment(this.selectedDate).isAfter();
     //   if (check == false && check == null) {
     //     // this.postdet = new PostDet(this.picklocation, this.droplocation, this.selectedTime, this.selectedDate);
@@ -46,6 +47,6 @@ export class DateandtimePage implements OnInit {
 
   }
   backtosearch() {
-    this.router.navigate(['search']);
+    this.router.navigate(['dashboard']);
   }
 }

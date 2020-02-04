@@ -1,56 +1,57 @@
 <ion-content style="--background: #fbc221;">
-  <ion-fab horizontal="start" vertical="start" slot="fixed" style="margin-top:5%;">
+  <ion-fab horizontal="start" vertical="start" style="margin-top:5%;">
     <ion-fab-button color="tertiary" routerLink="/dashboard">
       <ion-icon name="arrow-dropleft"></ion-icon>
     </ion-fab-button>
-  </ion-fab>
+  </ion-fab><br>
   <div id="mySidenav" class="sidenav">
     <ion-router-link class="ion-text-center" id="blog"><strong>Profile</strong>
     </ion-router-link>
   </div>
-  <ion-grid padding>
+
+  <ion-grid class="ion-padding">
     <ion-row class="ion-align-items-start">
-      <ion-col offset="0" size="5">
+      <ion-col size="5">
         <div>
           <img src="../../assets/images/profileicon.png" style="margin-top:20%;" alt="img">
         </div>
       </ion-col>
-      <ion-col size="6" style="margin-top: 15%;">
-        <h2><strong>{{ username }}</strong></h2>
+      <ion-col size="7" style="margin-top: 15%;">
+        <h2><strong>{{ username | uppercase }}</strong></h2>
         <p><strong>21 Y</strong></p>
       </ion-col>
     </ion-row>
     <ion-row class="ion-align-items-start">
-      <ion-col offset="0" size="5">
+      <ion-col size="5">
         <div>
           <img src="../../assets/images/phoneicon.png" style="margin-top:-10%;" alt="img">
         </div>
       </ion-col>
-      <ion-col size="6" style="margin-top: 10%;">
+      <ion-col size="7" style="margin-top: 10%;">
         <h2><strong>{{ mobile }}</strong></h2>
       </ion-col>
     </ion-row>
 
     <ion-row class="ion-align-items-start">
-      <ion-col offset="0" size="3">
+      <ion-col size="3">
         <div>
           <img src="../../assets/images/iconaadhar.png" alt="img">
         </div>
       </ion-col>
 
-      <ion-col size="3" style="margin-top: 7%;">
-        <ion-button (click)="TakeAC()" color="tertiary" style="width:15%;height:15%;">
-          <ion-icon slot="icon-only" name="cloud-upload"></ion-icon>
+      <ion-col offset="-1" size="5" style="margin-top: 5%;">
+        <ion-button (click)="TakeAC()" color="trasparent">
+          <ion-icon color="tertiary" slot="icon-only" name="cloud-upload"></ion-icon>
         </ion-button>
       </ion-col>
 
-      <ion-col size="2" size-lg>
+      <ion-col offset="-2" size="2" size-lg>
         <div style="color:white;position: absolute;margin-top: 15%;">
           <span style="font-size: 3rem;"><strong>19</strong></span>
         </div>
       </ion-col>
 
-      <ion-col size="4" style="margin-top: 4%;">
+      <ion-col offset="0.5" size="4" style="margin-top: 4%;">
         <p><strong>No. of Rides</strong></p>
       </ion-col>
     </ion-row>
@@ -58,34 +59,33 @@
 
 
     <ion-row class="ion-align-items-start">
-      <ion-col offset="0" size="3">
+      <ion-col size="3">
         <div>
           <img src="../../assets/images/dl.png" alt="img">
         </div>
       </ion-col>
 
-      <ion-col size="3" style="margin-top: 7%;">
-        <ion-button color="tertiary" (click)="TakeAC()" style="width:15%;height:15%;">
-          <ion-icon slot="icon-only" name="cloud-upload"></ion-icon>
+      <ion-col offset="-1" size="5" style="margin-top: 5%;">
+        <ion-button (click)="TakeDL()" color="trasparent">
+          <ion-icon color="tertiary" slot="icon-only" name="cloud-upload"></ion-icon>
         </ion-button>
       </ion-col>
 
-      <ion-col size="3">
-        <div>
-          <img src="../../assets/images/bike.png" alt="img">
-        </div>
+      <ion-col offset="-2.2" size="3">
+        <img src="../../assets/images/bike.png" alt="img">
       </ion-col>
 
-      <ion-col size="3" style="margin-top: 5%;">
+      <ion-col offset="-0.3" size="4" style="margin-top: 5%;">
         <p><strong>Bykr {{ username }}</strong></p>
       </ion-col>
+    </ion-row>
 
+    <ion-row>
+      <ion-col>
+        <div id="mySidenav" class="sidenav">
+          <ion-router-link  class="ion-text-center" routerLink="/" id="blog"><strong>Logout</strong>
+          </ion-router-link>
+        </div>
+      </ion-col>
     </ion-row>
   </ion-grid>
-  <ion-footer style="position: fixed;" no-lines>
-    <div id="mySidenav" class="sidenav">
-      <ion-router-link class="ion-text-center" routerLink="/" id="blog"><strong>Logout</strong>
-      </ion-router-link>
-    </div>
-  </ion-footer>
-</ion-content>

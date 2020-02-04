@@ -16,10 +16,12 @@ export class SearchPage implements OnInit {
 
   [x: string]: any;
   markersArray = [];
-
+  geocoder = new google.maps.Geocoder();
   PickUpLocation: string;
   DropOffLocation: string;
 
+  searchlat:any;
+  searchlng:any;
 
   today = Date.now();
   selectedDate = '';
@@ -38,6 +40,7 @@ export class SearchPage implements OnInit {
   ngOnInit() {
 
   }
+
   updateSearchResults() {
     if (this.autocomplete.input == '') {
       this.autocompleteItems = [];
@@ -58,7 +61,17 @@ export class SearchPage implements OnInit {
     // this.clearMarkers();
     this.autocompleteItems = [];
     console.log(item.description);
-
+    this.geocoder.geocode({ 'placeId': item.place_id }, (results, status) => {
+      if (status === 'OK' && results[0]) {
+        var position = {
+          lat: results[0].geometry.location.lat,
+          lng: results[0].geometry.location.lng,
+        };
+        // Searched location coordinates
+        this.searchlat = results[0].geometry.location.lat();
+        this.searchlng = results[0].geometry.location.lng();
+      }
+    });
     if (item.description != null) {
       this.PickUpLocation = item.description;
 
@@ -86,27 +99,12 @@ export class SearchPage implements OnInit {
   }
 
   selectSearchResultDrop(item) {
-    // this.clearMarkers();
     this.autocompleteItemsDrop = [];
-    console.log(item.description);
 
-    if (item.description != null) {
-      this.DropOffLocation = item.description;
-      this.router.navigate(['dateandtime',this.PickUpLocation,this.DropOffLocation]);
+    if (item.description) {
+      this.router.navigate(['view',this.searchlat,this.searchlng]);
     } else {
       alert('Enter the pick up location');
     }
   }
-
-  search() {
-    // var check = moment(this.selectedDate).isAfter();
-
-    // if (check == false && check == null) {
-    //   alert("Please enter the right date.");
-    // }
-    alert("There is no ride available!")
-    this.router.navigate(['dashboard']);
-  }
-
-
 }

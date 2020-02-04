@@ -41,16 +41,16 @@ export class HomePage implements OnInit {
 
   // Checking if the user exists already
   ngOnInit() {
-    // this.storage.get('username').then((val) => {
-    //   this.checkValue=1;
-    // });
-    // if(this.val != null)
-    // {
-    //   this.router.navigate(['slider']);
-    // }else
-    // {
-    // this.router.navigate(['dashboard']);
-    // }
+    this.storage.get('username').then((val) => {
+      if (val != null) {
+        this.checkValue = 1;
+      }
+    });
+    if (this.checkValue != 1) {
+      this.router.navigate(['slider']);
+    } else {
+      this.router.navigate(['dashboard']);
+    }
 
   }
 

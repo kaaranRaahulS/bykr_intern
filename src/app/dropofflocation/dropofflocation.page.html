@@ -8,12 +8,12 @@
     <ion-router-link class="ion-text-center" id="blog"><strong>Offer</strong></ion-router-link>
   </div>
   <br>
-  <h1 padding style="margin-top: 20%;margin-left: 10%;position: absolute;"><strong>Drop</strong></h1>
+  <h1 class="ion-padding" style="margin-top: 20%;margin-left: 10%;position: absolute;"><strong>Drop</strong></h1>
   <ion-grid>
-    <ion-row padding>
+    <ion-row class="ion-padding">
       <ion-col>
         <ion-input class="inp" style="margin-top: 30%;width:100%;" type='text' [(ngModel)]="autocomplete.input"
-          (ionInput)="updateSearchResults()" value="{{ DropOffLocation }}">
+          (ionInput)="updateSearchResults()" value="{{ droplocation }}">
         </ion-input>
       </ion-col>
     </ion-row>

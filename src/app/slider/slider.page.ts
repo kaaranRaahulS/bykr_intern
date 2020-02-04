@@ -14,7 +14,7 @@ export class SliderPage implements OnInit {
   
   loginPage()
   {
-    this.router.navigate(['']);
+    this.router.navigate(['signup']);
   }
 
   slideOpts = {
